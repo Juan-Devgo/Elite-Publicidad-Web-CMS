@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_ui_link_subpaginas",
+  "info": {
+    "displayName": "link subpaginas"
+  },
+  "options": {},
+  "attributes": {
+    "nombre": {
+      "type": "string"
+    },
+    "href": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

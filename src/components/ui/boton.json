@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_ui_botons",
+  "info": {
+    "displayName": "boton",
+    "icon": "cursor"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    },
+    "nuevaPestania": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "config": {}
+}

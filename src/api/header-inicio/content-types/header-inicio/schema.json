@@ -1,0 +1,35 @@
+{
+  "kind": "singleType",
+  "collectionName": "header_inicios",
+  "info": {
+    "singularName": "header-inicio",
+    "pluralName": "header-inicios",
+    "displayName": "Header Inicio"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "titulo": {
+      "type": "string"
+    },
+    "subtitulo": {
+      "type": "string"
+    },
+    "fondo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files",
+        "videos",
+        "images"
+      ]
+    },
+    "callToAction": {
+      "type": "component",
+      "component": "ui.boton",
+      "repeatable": false
+    }
+  }
+}
