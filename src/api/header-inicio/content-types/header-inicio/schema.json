@@ -12,14 +12,17 @@
   "pluginOptions": {},
   "attributes": {
     "titulo": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
-    "subtitulo": {
-      "type": "string"
+    "mensaje": {
+      "type": "blocks",
+      "required": true
     },
     "fondo": {
       "type": "media",
       "multiple": false,
+      "required": true,
       "allowedTypes": [
         "files",
         "videos",

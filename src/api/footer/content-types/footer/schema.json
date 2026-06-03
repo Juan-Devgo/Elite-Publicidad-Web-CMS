@@ -19,14 +19,24 @@
         "files"
       ]
     },
-    "parrafos": {
+    "callToAction": {
       "type": "component",
-      "component": "components.parrafo-footer",
-      "repeatable": true
+      "component": "ui.boton",
+      "repeatable": false
     },
     "redes": {
       "type": "component",
       "component": "components.redes",
+      "repeatable": true
+    },
+    "servicios": {
+      "type": "component",
+      "component": "ui.link-pagina",
+      "repeatable": true
+    },
+    "conocenos": {
+      "type": "component",
+      "component": "ui.link-subpaginas",
       "repeatable": true
     },
     "copyright": {

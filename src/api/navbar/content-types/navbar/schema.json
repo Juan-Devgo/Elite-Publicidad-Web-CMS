@@ -23,11 +23,6 @@
       "type": "component",
       "component": "ui.link-pagina",
       "repeatable": true
-    },
-    "redes": {
-      "type": "component",
-      "component": "components.redes",
-      "repeatable": true
     }
   }
 }

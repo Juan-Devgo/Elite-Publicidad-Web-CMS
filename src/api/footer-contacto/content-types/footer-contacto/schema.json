@@ -1,0 +1,28 @@
+{
+  "kind": "singleType",
+  "collectionName": "footer_contactos",
+  "info": {
+    "singularName": "footer-contacto",
+    "pluralName": "footer-contactos",
+    "displayName": "Footer Contacto"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "ubicacion": {
+      "type": "string"
+    },
+    "redes": {
+      "type": "component",
+      "component": "components.redes",
+      "repeatable": true
+    },
+    "telefonos": {
+      "type": "component",
+      "component": "components.telefonos",
+      "repeatable": true
+    }
+  }
+}

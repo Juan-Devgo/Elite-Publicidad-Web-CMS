@@ -430,6 +430,37 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiFooterContactoFooterContacto
+  extends Struct.SingleTypeSchema {
+  collectionName: 'footer_contactos';
+  info: {
+    displayName: 'Footer Contacto';
+    pluralName: 'footer-contactos';
+    singularName: 'footer-contacto';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::footer-contacto.footer-contacto'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    redes: Schema.Attribute.Component<'components.redes', true>;
+    telefonos: Schema.Attribute.Component<'components.telefonos', true>;
+    ubicacion: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiFooterFooter extends Struct.SingleTypeSchema {
   collectionName: 'footers';
   info: {
@@ -441,6 +472,8 @@ export interface ApiFooterFooter extends Struct.SingleTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    callToAction: Schema.Attribute.Component<'ui.boton', false>;
+    conocenos: Schema.Attribute.Component<'ui.link-subpaginas', true>;
     copyright: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -452,9 +485,9 @@ export interface ApiFooterFooter extends Struct.SingleTypeSchema {
     > &
       Schema.Attribute.Private;
     logo: Schema.Attribute.Media<'images' | 'files'>;
-    parrafos: Schema.Attribute.Component<'components.parrafo-footer', true>;
     publishedAt: Schema.Attribute.DateTime;
     redes: Schema.Attribute.Component<'components.redes', true>;
+    servicios: Schema.Attribute.Component<'ui.link-pagina', true>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -476,16 +509,17 @@ export interface ApiHeaderInicioHeaderInicio extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    fondo: Schema.Attribute.Media<'files' | 'videos' | 'images'>;
+    fondo: Schema.Attribute.Media<'files' | 'videos' | 'images'> &
+      Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::header-inicio.header-inicio'
     > &
       Schema.Attribute.Private;
+    mensaje: Schema.Attribute.Blocks & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
-    subtitulo: Schema.Attribute.String;
-    titulo: Schema.Attribute.String;
+    titulo: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -515,7 +549,39 @@ export interface ApiNavbarNavbar extends Struct.SingleTypeSchema {
     logo: Schema.Attribute.Media<'images' | 'files'>;
     paginas: Schema.Attribute.Component<'ui.link-pagina', true>;
     publishedAt: Schema.Attribute.DateTime;
-    redes: Schema.Attribute.Component<'components.redes', true>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiWhatsappButtonWhatsappButton
+  extends Struct.SingleTypeSchema {
+  collectionName: 'whatsapp_buttons';
+  info: {
+    displayName: 'Whatsapp Button';
+    pluralName: 'whatsapp-buttons';
+    singularName: 'whatsapp-button';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    foto_perfil: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::whatsapp-button.whatsapp-button'
+    > &
+      Schema.Attribute.Private;
+    mensaje: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    telefono: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1032,9 +1098,11 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::footer-contacto.footer-contacto': ApiFooterContactoFooterContacto;
       'api::footer.footer': ApiFooterFooter;
       'api::header-inicio.header-inicio': ApiHeaderInicioHeaderInicio;
       'api::navbar.navbar': ApiNavbarNavbar;
+      'api::whatsapp-button.whatsapp-button': ApiWhatsappButtonWhatsappButton;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

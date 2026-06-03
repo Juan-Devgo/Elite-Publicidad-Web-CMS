@@ -23,6 +23,17 @@ export interface ComponentsRedes extends Struct.ComponentSchema {
   };
 }
 
+export interface ComponentsTelefonos extends Struct.ComponentSchema {
+  collectionName: 'components_components_telefonos';
+  info: {
+    displayName: 'telefonos';
+    icon: 'phone';
+  };
+  attributes: {
+    telefono: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface UiBoton extends Struct.ComponentSchema {
   collectionName: 'components_ui_botons';
   info: {
@@ -65,6 +76,7 @@ declare module '@strapi/strapi' {
     export interface ComponentSchemas {
       'components.parrafo-footer': ComponentsParrafoFooter;
       'components.redes': ComponentsRedes;
+      'components.telefonos': ComponentsTelefonos;
       'ui.boton': UiBoton;
       'ui.link-pagina': UiLinkPagina;
       'ui.link-subpaginas': UiLinkSubpaginas;

@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_components_telefonos",
+  "info": {
+    "displayName": "telefonos",
+    "icon": "phone"
+  },
+  "options": {},
+  "attributes": {
+    "telefono": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "config": {}
+}
